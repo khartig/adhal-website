@@ -2,6 +2,7 @@
 
 > adhal is an open-source, one-shot, peer-to-peer file drop between two devices. The receiver shows a five-word code (or QR), the sender types it, and the file travels directly between the two machines over the Holepunch DHT, end-to-end encrypted. No server stores the file and no account is needed.
 
+- Current version: 0.1.3
 - Install: `npm install --global @ad-hal/cli` (Node.js 24+, macOS or Linux)
 - Receive: `ad-hal-receive --new ~/Downloads`
 - Send: `ad-hal-send - ./file` (then type the code at the prompt)
@@ -14,13 +15,14 @@
 - Two words of the code name a public DHT topic; the other three are the password to a CPace PAKE, so guesses can only be made online.
 - Every byte after the handshake is sealed with ChaCha20-Poly1305 under keys from the PAKE.
 - The receiver sees name, size and SHA-256 before accepting; files are verified and never overwrite existing ones.
+- If a direct connection fails, `--relay=<key>` carries the encrypted traffic through a relay you name. It is tried only after hole punching fails. Any server that speaks blind-relay over HyperDHT works, including Pear's relay and sluice (`sluice-relay` on npm, a separate project). The relay sees both IP addresses, connection times and byte counts, never the file.
 - Streams of unknown length (`tar c dir | ad-hal-send ...`) and resume of interrupted transfers are supported.
 
 ## Limits
 
 - Not anonymous: each side's IP address is visible to the other and to nearby DHT nodes.
 - The drop code is a bearer capability; share it privately.
-- Windows is not yet supported for security purposes. The relay (`--relay=<key>`) is experimental.
+- Windows is not yet supported for security purposes.
 
 ## Links
 
@@ -30,3 +32,5 @@
 - [Protocol](https://github.com/khartig/adhal/blob/main/docs/PROTOCOL.md)
 - [Threat model](https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md)
 - [npm: @ad-hal/cli](https://www.npmjs.com/package/@ad-hal/cli)
+- [Relay hosts: what adhal needs from one](https://github.com/khartig/adhal/blob/main/docs/RELAY-HOSTS.md)
+- [npm: sluice-relay](https://www.npmjs.com/package/sluice-relay) (relay host, separate project)

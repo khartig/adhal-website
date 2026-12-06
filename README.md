@@ -44,7 +44,8 @@ and the section dividers. All motion respects `prefers-reduced-motion`.
 Every claim in the demo and the spec list should match the adhal repository
 (README, `docs/PROTOCOL.md`, `docs/THREAT-MODEL.md`). In particular, the page
 says "no server stores your file", not "no server": DHT nodes see the meeting
-point and IP addresses, and the relay is opt-in and experimental.
+point and IP addresses, and the relay is opt-in, tried only after a
+direct connection fails.
 
 ## Run locally
 
