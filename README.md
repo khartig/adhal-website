@@ -25,16 +25,31 @@ Lucide icons and Geist fonts load from CDNs; everything else is inline in
   be selected to explain what really happens and who can see what. The demo
   only ever uses the built-in sample file; it never asks for, reads or sends a
   visitor's own files.
+- **Install strip (under the demo):** "CLI today · apps next", the npm
+  install command with a copy button, and macOS / Linux / Node.js 24+ /
+  Windows-not-yet badges. The visitor's OS is guessed locally from the
+  browser's platform string (nothing is sent): macOS or Linux highlights its
+  badge; Windows and phones get a one-line note.
 - **Send a file:** in the nav, after each demo run and at the bottom of the
   page. There is no browser client, so it opens a dialog with
   the real CLI commands.
 - **Send a file in two commands:** a terminal replay of a real CLI drop,
   looping with a 5-second pause, plus links to the published test trials and
-  the quickstart.
-- **No upload, no expiring link:** Direct, Sealed, Unmetered.
+  the quickstart. Below it, "Tested between real machines on real networks":
+  one card per network setup, each linking to its trial folder. Setups only,
+  no pass rates, timings or counts.
+- **No upload, no expiring link:** a connection diagram (`#route`: lookup on
+  HyperDHT, hole punch through both routers, sealed) that draws itself once
+  when scrolled into view, then Direct, Sealed, Unmetered.
 - **The protocol, in six lines:** a spec list. The dotted terms (HyperDHT, Hyperswarm,
   NAT, CPace PAKE, ChaCha20-Poly1305, SHA-256) open a short definition dialog.
-- **Roadmap** and **footer** (© 2026 Nebarti, LLC).
+- **Roadmap**, then **FAQ** (`#faq`, native `<details>`: Windows, anonymity,
+  other tools, failed connections, a leaked code, size, the name), and the
+  **footer** (© 2026 Nebarti, LLC).
+- **Light and dark themes:** the sun/moon button in the nav. The OS setting
+  decides until the visitor picks one; the pick is kept in `localStorage`
+  (`adhal-theme`). A small script in `<head>` sets `data-theme` before first
+  paint.
 
 The visual vocabulary is deliberately small: charcoal surfaces, one cyan
 accent, and one signature motion, a line that draws itself between two points.
@@ -72,14 +87,10 @@ curl -I https://<your-domain>/robots.txt   # expect 200, text/plain
 curl -I https://<your-domain>/llms.txt     # expect 200, text/plain
 ```
 
-Once the site has a domain:
-
-- In `<head>` of `index.html`, change `og:image`, `twitter:image` and `og:url`
-  to absolute URLs (`https://<your-domain>/og-image.png`). Most social
-  platforms ignore relative ones. Check with a link-preview debugger such as
-  opengraph.xyz.
-- Optionally add `Sitemap: https://<your-domain>/sitemap.xml` to `robots.txt`
-  if you publish a sitemap.
+The social URLs and `<link rel="canonical">` are absolute
+(`https://adhal.dev/...`); keep them so if the domain changes. Check previews
+with a link-preview debugger such as opengraph.xyz. Optionally add `Sitemap: https://<your-domain>/sitemap.xml` to `robots.txt`
+to `robots.txt` if you publish a sitemap.
 
 For production, swap the Tailwind Play CDN for a compiled stylesheet. The CDN
 build compiles in the browser and logs a warning in the console:
@@ -96,8 +107,14 @@ with `<link rel="stylesheet" href="styles.css">`.
 
 All of these live in `index.html`.
 
-- **Colors and fonts:** the `tailwind.config` block in `<head>` (`ink` for
-  surfaces, `accent` for cyan).
+- **Colors and fonts:** colors are CSS variables (RGB channels, `--c-*`) in
+  `:root` (dark) and `[data-theme="light"]` in `<style>`; the
+  `tailwind.config` block maps `ink`, `slate`, `white` and `accent` onto them.
+  "white" means the strongest foreground, so it is near-black in light mode.
+  The demo scene keeps literal dark-palette colors, remapped for light mode
+  by the attribute-selector rules under the theme block.
+- **FAQ:** one `<details class="faq">` per question in `#faq`. The heading
+  counts them ("Seven questions..."), so update it when adding or removing one.
 - **Demo stages:** the `STAGES` array in the script: each stage's label,
   duration, title, body and "who sees what" line.
 - **Demo layout:** `LAYOUTS.wide` (side by side) and `LAYOUTS.narrow` (top to
