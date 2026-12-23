@@ -19,33 +19,37 @@ Lucide icons and Geist fonts load from CDNs; everything else is inline in
 
 ## What's on the page
 
-- **Your file goes straight to their machine (hero):** an interactive demo. Visitors drag the sample
-  file onto "Your device", or press "Try a sample transfer", and watch a drop
-  play through five stages: Pair, Find, Seal, Transfer, Verify. Each stage can
-  be selected to explain what really happens and who can see what. The demo
-  only ever uses the built-in sample file; it never asks for, reads or sends a
-  visitor's own files.
-- **Install strip (under the demo):** "CLI today · apps next", the npm
-  install command with a copy button, and macOS / Linux / Node.js 24+ /
-  Windows-not-yet badges. The visitor's OS is guessed locally from the
-  browser's platform string (nothing is sent): macOS or Linux highlights its
-  badge; Windows and phones get a one-line note.
-- **Send a file:** in the nav, after each demo run and at the bottom of the
-  page. There is no browser client, so it opens a dialog with
-  the real CLI commands.
-- **Send a file in two commands:** a terminal replay of a real CLI drop,
-  looping with a 5-second pause, plus links to the published test trials and
-  the quickstart. Below it, "Tested between real machines on real networks":
-  one card per network setup, each linking to its trial folder. Setups only,
-  no pass rates, timings or counts.
-- **No upload, no expiring link:** a connection diagram (`#route`: lookup on
-  HyperDHT, hole punch through both routers, sealed) that draws itself once
-  when scrolled into view, then Direct, Sealed, Unmetered.
-- **The protocol, in six lines:** a spec list. The dotted terms (HyperDHT, Hyperswarm,
-  NAT, CPace PAKE, ChaCha20-Poly1305, SHA-256) open a short definition dialog.
-- **Roadmap**, then **FAQ** (`#faq`, native `<details>`: Windows, anonymity,
-  other tools, failed connections, a leaked code, size, the name), and the
-  **footer** (© 2026 Nebarti, LLC).
+The page has two tracks. **For everyone** comes first and uses plain language;
+**For developers** holds the protocol terms, mostly inside closed drawers.
+
+- **Hero:** the promise, then two cards that lead to `#everyone` and
+  `#developers`, then an interactive demo. Visitors drag the sample file onto
+  "Your device", or press "Play the demo", and watch five stages: Pair, Find,
+  Encrypt, Send, Check. Each says who can see what. A "Simulation" bar stays
+  visible the whole time. The demo only uses the built-in sample file; it never
+  asks for, reads or sends a visitor's own files.
+- **For everyone (`#everyone`):** upload-and-link compared with a direct
+  handoff, a four-step "send a file to a friend" checklist, and four benefits.
+- **Four things to know (`#know`):** IP visibility, the words as a key,
+  local network visibility and platforms, in everyday terms. The `#trouble`
+  drawer covers failed connections.
+- **Apps (`#apps`, with `#roadmap` inside):** a concept scene (`#appScene`): a
+  desktop window sends a photo to a phone, and the photo fills in as it
+  arrives. It plays once on view, then rests, with a Replay button; with
+  reduced motion it is a still frame. Below it, the platform order: CLI, desktop
+  app, Windows, phones. No dates. Release alerts go through GitHub or its Atom
+  feed; the page has no signup form.
+- **For developers (`#developers`):** the npm command, OS badges, a looping
+  replay of a real CLI drop, what's new in 0.2.0, and drawers: `#connect`
+  (diagram), `#details` (protocol), `#trials` (network setups, no results),
+  `#scripts` and `#limits`. A link to a drawer's id opens it.
+- **OS note:** guessed locally from the browser's platform string (nothing is
+  sent). macOS or Linux highlights its badge; Windows and phones get a one-line
+  note in `#developers` and in the send dialog (`.os-note`).
+- **Send a file:** a dialog with the real CLI commands, since there is no
+  browser client. It opens from the nav, the checklist, the end of the demo and
+  the bottom of the page.
+- **FAQ** (`#faq`, native `<details>`) and the **footer**.
 - **Light and dark themes:** the sun/moon button in the nav. The OS setting
   decides until the visitor picks one; the pick is kept in `localStorage`
   (`adhal-theme`). A small script in `<head>` sets `data-theme` before first
@@ -89,8 +93,8 @@ curl -I https://<your-domain>/llms.txt     # expect 200, text/plain
 
 The social URLs and `<link rel="canonical">` are absolute
 (`https://adhal.dev/...`); keep them so if the domain changes. Check previews
-with a link-preview debugger such as opengraph.xyz. Optionally add `Sitemap: https://<your-domain>/sitemap.xml` to `robots.txt`
-to `robots.txt` if you publish a sitemap.
+with a link-preview debugger such as opengraph.xyz. Optionally add `Sitemap: https://<your-domain>/sitemap.xml` to
+`robots.txt` if you publish a sitemap.
 
 For production, swap the Tailwind Play CDN for a compiled stylesheet. The CDN
 build compiles in the browser and logs a warning in the console:
@@ -114,7 +118,13 @@ All of these live in `index.html`.
   The demo scene keeps literal dark-palette colors, remapped for light mode
   by the attribute-selector rules under the theme block.
 - **FAQ:** one `<details class="faq">` per question in `#faq`. The heading
-  counts them ("Seven questions..."), so update it when adding or removing one.
+  counts them ("Eight questions..."), so update it when adding or removing one.
+- **Drawers:** other `<details class="faq">` blocks, each with an `id`.
+- **App scene:** HTML and inline SVG in `#apps`, driven by `data-step` and `--p`
+  (progress); timing is under "App scene" in the script. The photo is the
+  `#photo` SVG symbol, colored by `--c-ph-*`. The QR code is a real one for the
+  demo code (`CODE_PUBLIC` + `CODE_SECRET`), so regenerate its path if the code
+  changes. All five words must be in Adhal's word list.
 - **Demo stages:** the `STAGES` array in the script: each stage's label,
   duration, title, body and "who sees what" line.
 - **Demo layout:** `LAYOUTS.wide` (side by side) and `LAYOUTS.narrow` (top to
@@ -129,7 +139,7 @@ All of these live in `index.html`.
   `cli/src/swarm-receive.js` and `swarm-send.js`, so update them when the
   CLI's output changes. `REPLAY_GAP_MS` sets the pause between replays.
 - **Send dialog:** `#sendDialog` holds the CLI commands.
-- **Roadmap:** one `<article>` per phase in `#roadmap`. Phase 2 has an HTML
-  comment marking where app download buttons go once the apps ship.
+- **Roadmap:** one `<article>` per phase in `#roadmap`. An HTML comment
+  above phase 2 marks where download buttons go once the desktop app ships.
 - **Search and AI discovery:** the JSON-LD block in `<head>`, `llms.txt` and
   `robots.txt`. Keep them in step with the page when facts change.

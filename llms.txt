@@ -1,8 +1,8 @@
-# adhal
+# Adhal
 
-> adhal is an open-source, one-shot, peer-to-peer file drop between two devices. The receiver shows a five-word code (or QR), the sender types it, and the file travels directly between the two machines over the Holepunch DHT, end-to-end encrypted. No server stores the file and no account is needed.
+> Adhal is an open-source, one-shot, peer-to-peer file drop between two devices. The receiver shows a five-word code (or QR), the sender types it, and the file travels directly between the two machines, end-to-end encrypted. The machines find each other over the Holepunch DHT, or on the same local network with no internet. Both must be online at the same time. No server stores the file and no account is needed.
 
-- Current version: 0.1.3
+- Current version: 0.2.0 (adds LAN discovery, on by default)
 - Install: `npm install --global @ad-hal/cli` (Node.js 24+, macOS or Linux)
 - Receive: `ad-hal-receive --new ~/Downloads`
 - Send: `ad-hal-send - ./file` (then type the code at the prompt)
@@ -13,15 +13,29 @@
 ## How it works
 
 - Peers find each other on HyperDHT and hole-punch through NAT; no port forwarding.
-- Two words of the code name a public DHT topic; the other three are the password to a CPace PAKE, so guesses can only be made online.
+- LAN discovery (0.2.0 at both ends) runs alongside the DHT: the receiver sends a small UDP multicast beacon, and the first path to pair carries the drop. It works with no internet. IPv4 only. `--no-lan` on either CLI turns it off for that side: no LAN socket, no LAN packets. The v2 wire format is unchanged.
+- Two words of the code name a public DHT topic; the other three are the password to a CPace PAKE, so guesses can only be made online, and 100 failures end the drop.
 - Every byte after the handshake is sealed with ChaCha20-Poly1305 under keys from the PAKE.
-- The receiver sees name, size and SHA-256 before accepting; files are verified and never overwrite existing ones.
-- If a direct connection fails, `--relay=<key>` carries the encrypted traffic through a relay you name. It is tried only after hole punching fails. Any server that speaks blind-relay over HyperDHT works, including Pear's relay and sluice (`sluice-relay` on npm), a relay host split out of the adhal project by the same author and published separately. The relay sees both IP addresses, connection times and byte counts, never the file.
+- The receiver sees name, size and SHA-256 before accepting; files are verified, and existing files are not overwritten unless the receiver passes `--replace`.
+- If a direct connection fails, `--relay=<key>` carries the encrypted traffic through a relay you name. It is tried only after hole punching fails. Any server that speaks blind-relay over HyperDHT works, including Pear's relay and sluice (`sluice-relay` on npm), a relay host split out of the Adhal project by the same author and published separately. The relay sees both IP addresses, connection times and byte counts, never the file.
 - Streams of unknown length (`tar c dir | ad-hal-send ...`) and resume of interrupted transfers are supported.
+
+## Scripting
+
+- `ad-hal-receive --stdout` writes the file to stdout. The bytes are verified only if it exits 0.
+- `--json` on either CLI reports a drop as one JSON object per line, schema `"v": 1`. It never prompts, so a receiver needs `--yes` to accept.
+- LAN fields: `start.lan` (LAN discovery is on), `announced.path` (`lan` or `dht`), `paired.lan` and `connection.lan` (the drop used the local network). Warning kinds: `lan-unavailable`, `lan-dials-capped`.
+- Full contract: https://github.com/khartig/adhal/blob/main/docs/CLI-CONTRACT.md
+
+## Roadmap
+
+- Done: engine, CLI, optional relay, LAN discovery.
+- Next: a desktop app for macOS and Linux. Then Windows, then Android, then iOS. No apps are available yet, and there are no dates.
 
 ## Limits
 
 - Not anonymous: each side's IP address is visible to the other and to nearby DHT nodes. A VPN shows them the VPN's exit address instead, but the VPN provider still sees yours; a VPN at both ends still connects directly unless both VPNs randomize their ports (a randomized NAT); if both do, `--relay=<key>` is needed.
+- With LAN discovery on, everyone on the local network can see that a drop is waiting, its LAN address and MAC address, and can work out the two public words of the code. They cannot see the secret words, the file or its name. `--no-lan` on both sides stops this.
 - The drop code is a bearer capability; share it privately.
 - Windows is not yet supported for security purposes.
 
@@ -31,7 +45,10 @@
 - [Quickstart](https://github.com/khartig/adhal/blob/main/docs/QUICKSTART.md)
 - [Architecture](https://github.com/khartig/adhal/blob/main/docs/ARCHITECTURE.md)
 - [Protocol](https://github.com/khartig/adhal/blob/main/docs/PROTOCOL.md)
+- [LAN discovery](https://github.com/khartig/adhal/blob/main/docs/LAN-DISCOVERY.md)
+- [CLI output contract](https://github.com/khartig/adhal/blob/main/docs/CLI-CONTRACT.md)
+- [Release notes](https://github.com/khartig/adhal/releases)
 - [Threat model](https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md)
 - [npm: @ad-hal/cli](https://www.npmjs.com/package/@ad-hal/cli)
-- [Relay hosts: what adhal needs from one](https://github.com/khartig/adhal/blob/main/docs/RELAY-HOSTS.md)
-- [npm: sluice-relay](https://www.npmjs.com/package/sluice-relay) (relay host by adhal's author, published separately)
+- [Relay hosts: what Adhal needs from one](https://github.com/khartig/adhal/blob/main/docs/RELAY-HOSTS.md)
+- [npm: sluice-relay](https://www.npmjs.com/package/sluice-relay) (relay host by Adhal's author, published separately)
