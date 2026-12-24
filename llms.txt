@@ -2,9 +2,9 @@
 
 > Adhal is an open-source, one-shot, peer-to-peer file drop between two devices. The receiver shows a five-word code (or QR), the sender types it, and the file travels directly between the two machines, end-to-end encrypted. The machines find each other over the Holepunch DHT, or on the same local network with no internet. Both must be online at the same time. No server stores the file and no account is needed.
 
-- Current version: 0.2.0 (adds LAN discovery, on by default)
-- Install: `npm install --global @ad-hal/cli` (Node.js 24+, macOS or Linux)
-- Receive: `ad-hal-receive --new ~/Downloads`
+- Current version: 0.2.1 (the first release that supports Windows, on x64). LAN discovery, on by default, arrived in 0.2.0.
+- Install: `npm install --global @ad-hal/cli` (Node.js 24+, on macOS, Linux, or Windows x64; Windows on ARM64 is untested)
+- Receive: `ad-hal-receive --new ~/Downloads` (in PowerShell on Windows, `ad-hal-receive --new $HOME\Downloads`)
 - Send: `ad-hal-send - ./file` (then type the code at the prompt)
 - License: MIT. Published by Nebarti, LLC.
 - Name: from the Sumerian *ad-ḫal*, "secret".
@@ -13,7 +13,7 @@
 ## How it works
 
 - Peers find each other on HyperDHT and hole-punch through NAT; no port forwarding.
-- LAN discovery (0.2.0 at both ends) runs alongside the DHT: the receiver sends a small UDP multicast beacon, and the first path to pair carries the drop. It works with no internet. IPv4 only. `--no-lan` on either CLI turns it off for that side: no LAN socket, no LAN packets. The v2 wire format is unchanged.
+- LAN discovery (0.2.0 or later at both ends) runs alongside the DHT: the receiver sends a small UDP multicast beacon, and the first path to pair carries the drop. It works with no internet. IPv4 only. `--no-lan` on either CLI turns it off for that side: no LAN socket, no LAN packets. The v2 wire format is unchanged.
 - Two words of the code name a public DHT topic; the other three are the password to a CPace PAKE, so guesses can only be made online, and 100 failures end the drop.
 - Every byte after the handshake is sealed with ChaCha20-Poly1305 under keys from the PAKE.
 - The receiver sees name, size and SHA-256 before accepting; files are verified, and existing files are not overwritten unless the receiver passes `--replace`.
@@ -24,20 +24,22 @@
 
 - `ad-hal-receive --stdout` writes the file to stdout. The bytes are verified only if it exits 0.
 - `--json` on either CLI reports a drop as one JSON object per line, schema `"v": 1`. It never prompts, so a receiver needs `--yes` to accept.
-- LAN fields: `start.lan` (LAN discovery is on), `announced.path` (`lan` or `dht`), `paired.lan` and `connection.lan` (the drop used the local network). Warning kinds: `lan-unavailable`, `lan-dials-capped`.
+- LAN fields: `start.lan` (LAN discovery is on), `announced.path` (`lan` or `dht`), `paired.lan` and `connection.lan` (the drop used the local network). Warning kinds: `lan-unavailable`, `lan-dials-capped`, and, since 0.2.1, `windows-firewall` (a Windows receiver with LAN discovery on; a reminder, not a sign that anything is blocked).
 - Full contract: https://github.com/khartig/adhal/blob/main/docs/CLI-CONTRACT.md
 
 ## Roadmap
 
-- Done: engine, CLI, optional relay, LAN discovery.
-- Next: a desktop app for macOS and Linux. Then Windows, then Android, then iOS. No apps are available yet, and there are no dates.
+- Done: engine, CLI (macOS, Linux, and Windows x64), optional relay, LAN discovery.
+- Next: a desktop app for macOS and Linux. Then the Windows desktop app, then Android, then iOS. No apps are available yet, and there are no dates.
 
 ## Limits
 
 - Not anonymous: each side's IP address is visible to the other and to nearby DHT nodes. A VPN shows them the VPN's exit address instead, but the VPN provider still sees yours; a VPN at both ends still connects directly unless both VPNs randomize their ports (a randomized NAT); if both do, `--relay=<key>` is needed.
 - With LAN discovery on, everyone on the local network can see that a drop is waiting, its LAN address and MAC address, and can work out the two public words of the code. They cannot see the secret words, the file or its name. `--no-lan` on both sides stops this.
 - The drop code is a bearer capability; share it privately.
-- Windows is not yet supported for security purposes.
+- Windows support is x64 only, from 0.2.1. ARM64 is untested. Canceling with Ctrl-C has had little testing on real Windows machines.
+- On Windows, allow Node.js on private networks if Windows Firewall asks. It asks once. After Cancel, that computer can't receive over the local network, and drops to it go over the internet instead. How to be asked again: https://github.com/khartig/adhal/blob/main/docs/WINDOWS-SETUP.md#6-run-the-tests
+- Command line only: there is no desktop or phone app yet.
 
 ## Links
 

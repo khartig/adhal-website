@@ -32,20 +32,22 @@ The page has two tracks. **For everyone** comes first and uses plain language;
   handoff, a four-step "send a file to a friend" checklist, and four benefits.
 - **Four things to know (`#know`):** IP visibility, the words as a key,
   local network visibility and platforms, in everyday terms. The `#trouble`
-  drawer covers failed connections.
+  drawer covers failed connections and the Windows Firewall prompt.
 - **Apps (`#apps`, with `#roadmap` inside):** a concept scene (`#appScene`): a
   desktop window sends a photo to a phone, and the photo fills in as it
   arrives. It plays once on view, then rests, with a Replay button; with
   reduced motion it is a still frame. Below it, the platform order: CLI, desktop
-  app, Windows, phones. No dates. Release alerts go through GitHub or its Atom
+  app (macOS and Linux), Windows app, phones. No dates. Release alerts go through GitHub or its Atom
   feed; the page has no signup form.
 - **For developers (`#developers`):** the npm command, OS badges, a looping
-  replay of a real CLI drop, what's new in 0.2.0, and drawers: `#connect`
+  replay of a real CLI drop, what's new in 0.2.1 (Windows) and
+  0.2.0 (LAN discovery), and drawers: `#connect`
   (diagram), `#details` (protocol), `#trials` (network setups, no results),
   `#scripts` and `#limits`. A link to a drawer's id opens it.
 - **OS note:** guessed locally from the browser's platform string (nothing is
-  sent). macOS or Linux highlights its badge; Windows and phones get a one-line
-  note in `#developers` and in the send dialog (`.os-note`).
+  sent). macOS, Linux and Windows highlight their badge. Windows also gets a
+  one-line note (PowerShell, x64 only), and phones get one saying Adhal runs on
+  computers for now, in `#developers` and in the send dialog (`.os-note`).
 - **Send a file:** a dialog with the real CLI commands, since there is no
   browser client. It opens from the nav, the checklist, the end of the demo and
   the bottom of the page.
