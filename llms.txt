@@ -18,11 +18,12 @@
 - Every byte after the handshake is sealed with ChaCha20-Poly1305 under keys from the PAKE.
 - The receiver sees name, size and SHA-256 before accepting; files are verified, and existing files are not overwritten unless the receiver passes `--replace`.
 - If a direct connection fails, `--relay=<key>` carries the encrypted traffic through a relay you name. It is tried only after hole punching fails. Any server that speaks blind-relay over HyperDHT works, including Pear's relay and sluice (`sluice-relay` on npm), a relay host split out of the Adhal project by the same author and published separately. The relay sees both IP addresses, connection times and byte counts, never the file.
-- Streams of unknown length (`tar c dir | ad-hal-send ...`) and resume of interrupted transfers are supported.
+- Streams of unknown length (`tar c dir | ad-hal-send ...`) and resume of interrupted transfers are supported. Stream from a macOS or Linux shell only, not from PowerShell (see Scripting).
 
 ## Scripting
 
 - `ad-hal-receive --stdout` writes the file to stdout. The bytes are verified only if it exits 0.
+- On Windows, don't pipe a file into `ad-hal-send` or out of `ad-hal-receive` in PowerShell: it can treat the bytes as text and damage them. When sending, the damage comes before Adhal hashes the data, so the SHA-256 still matches. Send a file by its path, and receive into a folder. To send a folder: `tar -cf photos.tar photos`, then `ad-hal-send - photos.tar`.
 - `--json` on either CLI reports a drop as one JSON object per line, schema `"v": 1`. It never prompts, so a receiver needs `--yes` to accept.
 - LAN fields: `start.lan` (LAN discovery is on), `announced.path` (`lan` or `dht`), `paired.lan` and `connection.lan` (the drop used the local network). Warning kinds: `lan-unavailable`, `lan-dials-capped`, and, since 0.2.1, `windows-firewall` (a Windows receiver with LAN discovery on; a reminder, not a sign that anything is blocked).
 - Full contract: https://github.com/khartig/adhal/blob/main/docs/CLI-CONTRACT.md
