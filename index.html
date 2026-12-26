@@ -281,6 +281,17 @@
     #route .nat { transition: stroke .6s; }
     #route.on .nat { stroke: rgb(var(--c-accent) / .55); transition-delay: 1.6s; }
 
+    /* ---------- Copies comparison (#copies): the signature line, drawn on view ---------- */
+    .cp-body { fill: rgb(var(--c-ink-850)); stroke: rgb(var(--c-slate-600)); stroke-width: 1.5; }
+    .cp-base { fill: rgb(var(--c-slate-600)); } .cp-dot { fill: rgb(var(--c-slate-500)); }
+    .cp-line { fill: none; stroke: rgb(var(--c-slate-500)); stroke-width: 1.5; stroke-linejoin: round; }
+    .cp-gone { fill: none; stroke: rgb(var(--c-slate-600)); stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .cp-direct { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cp-text { fill: rgb(var(--c-slate-400)); font: 14px Geist, sans-serif; text-anchor: middle; } .cp-strong { fill: rgb(var(--c-accent-soft)); }
+    @media (max-width: 480px) { .cp-text { font-size: 17px; } }
+    .copy-in { opacity: 0; transition: opacity .6s ease .9s; }
+    #copies.on .draw { stroke-dashoffset: 0; } #copies.on .copy-in { opacity: 1; }
+
     .qr-bg { fill: rgb(var(--c-qr-bg)); } .qr-fg { fill: rgb(var(--c-qr-fg)); }
 
     /* ---------- App scene (concept drawings in #apps): the signature line joins two screens ---------- */
@@ -450,15 +461,40 @@
           <p class="mt-5 text-slate-400 sm:text-lg">With cloud sharing, a company's server holds your file until someone downloads it. Adhal passes the file directly from one computer to the other, so both need to be on at the same time.</p>
         </div>
 
-        <div class="surface mt-12 divide-y divide-white/5 rounded-2xl">
-          <div class="grid gap-4 p-6 md:grid-cols-[180px_1fr] md:items-center md:gap-10">
+        <!-- Where copies of the file end up. Reuses the #photo symbol from the app scene. -->
+        <div id="copies" class="mt-12 grid gap-4 md:grid-cols-2">
+          <figure class="surface rounded-2xl p-6 sm:p-7">
             <p class="text-sm font-medium text-slate-400">Upload and send a link</p>
-            <p class="flex items-center gap-3 text-sm text-slate-400"><span class="shrink-0">You</span><span class="h-px min-w-3 flex-1 bg-white/20" aria-hidden="true"></span><span class="sr-only">, then </span><span class="rounded-lg border border-white/10 px-3 py-1.5 text-center">A server keeps a copy</span><span class="h-px min-w-3 flex-1 bg-white/20" aria-hidden="true"></span><span class="sr-only">, then </span><span class="shrink-0">Them, later</span></p>
-          </div>
-          <div class="grid gap-4 p-6 md:grid-cols-[180px_1fr] md:items-center md:gap-10">
-            <p class="text-sm font-medium text-white">Adhal</p>
-            <p class="flex items-center gap-3 py-1.5 text-sm text-white"><span class="shrink-0">You</span><span class="h-0.5 flex-1 bg-accent" aria-hidden="true"></span><span class="sr-only">, straight to </span><span class="shrink-0">Them, now</span></p>
-          </div>
+            <svg viewBox="0 0 440 212" class="mx-auto mt-5 block w-full max-w-[480px]" role="img" aria-label="A photo goes from your computer up to a company's server, then down to their computer. All three hold a copy.">
+              <path class="cp-line" d="M78 88V54H176M264 54H362V84M356 78l6 7 6-7" />
+              <rect class="cp-body" x="182" y="8" width="76" height="92" rx="7" /><svg x="188" y="14" width="64" height="46" viewBox="0 170 800 575"><use href="#photo" width="800" height="800" /></svg>
+              <path class="cp-line" d="M182 66h76M182 83h76M192 75h30M192 92h30" /><circle class="cp-dot" cx="247" cy="75" r="2.5" /><circle class="cp-dot" cx="247" cy="92" r="2.5" />
+              <text class="cp-text" x="220" y="120">A company's server</text>
+              <rect class="cp-body" x="20" y="96" width="116" height="76" rx="7" /><svg x="26" y="102" width="104" height="64" viewBox="0 170 800 492"><use href="#photo" width="800" height="800" /></svg>
+              <path class="cp-base" d="M8 173h140l-7 8H15z" />
+              <text class="cp-text" x="78" y="203">Your computer</text>
+              <rect class="cp-body" x="304" y="96" width="116" height="76" rx="7" /><svg x="310" y="102" width="104" height="64" viewBox="0 170 800 492"><use href="#photo" width="800" height="800" /></svg>
+              <path class="cp-base" d="M292 173h140l-7 8H299z" />
+              <text class="cp-text" x="362" y="203">Their computer</text>
+            </svg>
+            <figcaption class="mt-6 border-t border-white/5 pt-5"><span class="block text-lg font-medium text-white">Three copies, one on a company's server</span><span class="mt-1.5 block text-sm leading-relaxed text-slate-400">They can download it later, but the server's copy stays until it expires or someone deletes it.</span></figcaption>
+          </figure>
+          <figure class="surface rounded-2xl p-6 sm:p-7">
+            <p class="text-sm font-medium text-accent-soft">Send it with Adhal</p>
+            <svg viewBox="0 0 440 212" class="mx-auto mt-5 block w-full max-w-[480px]" role="img" aria-label="A photo goes in one encrypted line from your computer to their computer. No server holds a copy.">
+              <rect class="cp-gone" x="182" y="8" width="76" height="92" rx="7" />
+              <text class="cp-text" x="220" y="59">No copy</text>
+              <path class="cp-direct draw" pathLength="1" d="M144 136H296" /><path class="cp-direct copy-in" d="M289 129l7 7-7 7" />
+              <text class="cp-text cp-strong" x="220" y="160">Encrypted</text>
+              <rect class="cp-body" x="20" y="96" width="116" height="76" rx="7" /><svg x="26" y="102" width="104" height="64" viewBox="0 170 800 492"><use href="#photo" width="800" height="800" /></svg>
+              <path class="cp-base" d="M8 173h140l-7 8H15z" />
+              <text class="cp-text" x="78" y="203">Your computer</text>
+              <rect class="cp-body" x="304" y="96" width="116" height="76" rx="7" /><svg x="310" y="102" width="104" height="64" viewBox="0 170 800 492" class="copy-in"><use href="#photo" width="800" height="800" /></svg>
+              <path class="cp-base" d="M292 173h140l-7 8H299z" />
+              <text class="cp-text" x="362" y="203">Their computer</text>
+            </svg>
+            <figcaption class="mt-6 border-t border-white/5 pt-5"><span class="block text-lg font-medium text-white">Two copies, yours and theirs</span><span class="mt-1.5 block text-sm leading-relaxed text-slate-400">Nothing is left on a server to expire, leak, or clean up.</span></figcaption>
+          </figure>
         </div>
 
         <h3 class="mt-20 text-xl font-medium tracking-tight text-white sm:text-2xl">Send a file to a friend in four steps.</h3>
@@ -713,8 +749,8 @@
 
         <h3 class="mt-20 text-xl font-medium tracking-tight text-white sm:text-2xl">New in 0.2.1: the CLI runs on Windows.</h3>
         <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/5 bg-white/5 md:grid-cols-3">
-          <article class="bg-ink-950 p-6"><h4 class="font-medium text-white">Windows on x64</h4><p class="mt-2 text-sm leading-relaxed text-slate-400">Every change now has to pass the full test suite on Windows, as on macOS and Linux. Drops to and from a Mac were also <a href="https://github.com/khartig/adhal/blob/main/docs/trials/20261223/windows-laptop-first-drops/ENVIRONMENT.md" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">tried by hand</a>. ARM64 is untested.</p></article>
-          <article class="bg-ink-950 p-6"><h4 class="font-medium text-white">Planted links aren't followed</h4><p class="mt-2 text-sm leading-relaxed text-slate-400">On Windows, a symlink or junction planted in the receiving folder could send a write somewhere else. Now it can't. macOS and Linux weren't affected. <a href="https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md#6-a-peer-that-knows-the-code-is-not-a-peer-you-can-trust" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">Read how</a>.</p></article>
+          <article class="bg-ink-950 p-6"><h4 class="font-medium text-white">Windows on x64</h4><p class="mt-2 text-sm leading-relaxed text-slate-400">Every change has to pass the full test suite on Windows. Drops to and from a Mac were also <a href="https://github.com/khartig/adhal/blob/main/docs/trials/20261223/windows-laptop-first-drops/ENVIRONMENT.md" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">tried by hand</a>. ARM64 is untested.</p></article>
+          <article class="bg-ink-950 p-6"><h4 class="font-medium text-white">Drops stay in the folder you choose</h4><p class="mt-2 text-sm leading-relaxed text-slate-400">Adhal doesn't follow a symlink or junction planted where your file is about to land, so it can't redirect the drop somewhere else. <a href="https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md#6-a-peer-that-knows-the-code-is-not-a-peer-you-can-trust" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">Read how</a>.</p></article>
           <article class="bg-ink-950 p-6"><h4 class="font-medium text-white">Windows Firewall</h4><p class="mt-2 text-sm leading-relaxed text-slate-400">If Windows asks about Node.js, allow it on private networks. The receiver reminds you, and <code class="font-mono text-[0.9em] text-slate-300">--json</code> reports it as a <code class="font-mono text-[0.9em] text-slate-300">windows-firewall</code> warning.</p></article>
         </div>
         <p class="mt-4 text-sm text-slate-500"><a href="https://github.com/khartig/adhal/releases/tag/v0.2.1" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">Read the 0.2.1 release notes</a> for USB sticks, VPN detection, and everything else that changed.</p>
@@ -827,7 +863,7 @@
             <li><span class="text-slate-200">Size and timing are visible.</span> Anyone on the network path can see roughly how much data moved, and when.</li>
             <li><span class="text-slate-200">The JavaScript API can change before 1.0.</span> CLI flags may change too. The wire protocol won't.</li>
             <li><span class="text-slate-200">Some local network questions are open.</span> One is whether macOS will ask for Local Network access when you first run it. The <a href="https://github.com/khartig/adhal/blob/main/docs/LAN-DISCOVERY.md#8-open-questions" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">full list</a> is public.</li>
-            <li><span class="text-slate-200">Windows support is x64 only.</span> ARM64 is untested, and canceling with Ctrl-C has had little testing on real Windows machines. The <a href="https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">threat model</a> lists the known gaps, and what Adhal does and doesn't protect.</li>
+            <li><span class="text-slate-200">Windows support is x64 only.</span> ARM64 is untested. The <a href="https://github.com/khartig/adhal/blob/main/docs/THREAT-MODEL.md" class="text-slate-200 underline decoration-white/20 underline-offset-4 hover:decoration-accent">threat model</a> lists the known gaps, and what Adhal does and doesn't protect.</li>
           </ul>
             </div>
           </details>
@@ -1579,7 +1615,7 @@
       if (!e.isIntersecting) return
       e.target.classList.add(e.target.id === 'roadmapWrap' ? 'rail-on' : 'on'); io.unobserve(e.target)
     }), { threshold: .4 })
-    document.querySelectorAll('.hair, #roadmapWrap, #route').forEach(el => io.observe(el))
+    document.querySelectorAll('.hair, #roadmapWrap, #route, #copies').forEach(el => io.observe(el))
 
     /* =========================================================
        App scene: plays once when scrolled into view, then rests on "done".

@@ -38,7 +38,7 @@
 - Not anonymous: each side's IP address is visible to the other and to nearby DHT nodes. A VPN shows them the VPN's exit address instead, but the VPN provider still sees yours; a VPN at both ends still connects directly unless both VPNs randomize their ports (a randomized NAT); if both do, `--relay=<key>` is needed.
 - With LAN discovery on, everyone on the local network can see that a drop is waiting, its LAN address and MAC address, and can work out the two public words of the code. They cannot see the secret words, the file or its name. `--no-lan` on both sides stops this.
 - The drop code is a bearer capability; share it privately.
-- Windows support is x64 only, from 0.2.1. ARM64 is untested. Canceling with Ctrl-C has had little testing on real Windows machines.
+- Windows support is x64 only, from 0.2.1. ARM64 is untested.
 - On Windows, allow Node.js on private networks if Windows Firewall asks. It asks once. After Cancel, that computer can't receive over the local network, and drops to it go over the internet instead. How to be asked again: https://github.com/khartig/adhal/blob/main/docs/WINDOWS-SETUP.md#6-run-the-tests
 - Command line only: there is no desktop or phone app yet.
 

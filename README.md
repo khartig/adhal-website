@@ -28,8 +28,8 @@ The page has two tracks. **For everyone** comes first and uses plain language;
   Encrypt, Send, Check. Each says who can see what. A "Simulation" bar stays
   visible the whole time. The demo only uses the built-in sample file; it never
   asks for, reads or sends a visitor's own files.
-- **For everyone (`#everyone`):** upload-and-link compared with a direct
-  handoff, a four-step "send a file to a friend" checklist, and four benefits.
+- **For everyone (`#everyone`):** a picture of where copies of a file end up
+  (`#copies`: upload and link, compared with Adhal), a four-step "send a file to a friend" checklist, and four benefits.
 - **Four things to know (`#know`):** IP visibility, the words as a key,
   local network visibility and platforms, in everyday terms. The `#trouble`
   drawer covers failed connections and the Windows Firewall prompt.
